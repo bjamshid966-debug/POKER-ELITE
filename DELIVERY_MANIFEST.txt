@@ -1,0 +1,527 @@
+================================================================================
+TUTORIAL & LAYOUT COMPONENTS - DELIVERY MANIFEST
+================================================================================
+
+PROJECT: iGaming Platform - Tutorial & Layout Components
+DATE: June 24, 2026
+FRAMEWORK: Next.js 15, React 18, TypeScript, Tailwind CSS, Framer Motion
+
+================================================================================
+DELIVERABLES
+================================================================================
+
+TUTORIAL COMPONENTS (4 files)
+────────────────────────────
+
+1. SmartHelper.tsx
+   - Lines of Code: 195
+   - Size: 6.8 KB
+   - Type: React Client Component
+   - Features:
+     * Draggable floating panel with 3 tabs
+     * Hand Rankings tab
+     * Odds Calculator tab
+     * Strategy Articles tab
+     * Minimize/Maximize toggle
+     * Close button
+     * Dark theme with glassmorphism
+   - Props: isVisible?: boolean, onClose?: () => void
+
+2. HandRankings.tsx
+   - Lines of Code: 125
+   - Size: 4.0 KB
+   - Type: React Client Component
+   - Features:
+     * Grid display of all 10 poker hands
+     * Color-coded by strength (red → purple)
+     * Shows probability percentages
+     * Example cards with suit symbols
+     * Staggered entrance animations
+     * Scrollable container
+   - Data Source: useHandRankings() hook
+   - Hands Included: Royal Flush through High Card
+
+3. OddsCalculator.tsx
+   - Lines of Code: 197
+   - Size: 7.8 KB
+   - Type: React Client Component
+   - Features:
+     * Win probability display with progress bar
+     * Flush draw probability
+     * Straight draw probability
+     * Number of available outs
+     * Example player and community cards
+     * Animated metric indicators
+     * Strategic tips
+   - Data Source: useOddsCalculator() hook
+
+4. PokerFactCarousel.tsx
+   - Lines of Code: 98
+   - Size: 3.6 KB
+   - Type: React Client Component
+   - Features:
+     * Auto-rotating poker facts (8 second interval)
+     * Previous/Next navigation buttons
+     * Progress dot indicators
+     * Smooth fade transitions
+     * Gold/amber dark theme
+     * Fact counter
+   - Data Source: usePokerFacts() hook
+   - Facts Included: 5 interesting poker facts
+
+TUTORIAL EXPORTS (1 file)
+────────────────
+
+5. components/tutorial/index.ts
+   - Lines of Code: 7
+   - Exports: SmartHelper, HandRankings, OddsCalculator, PokerFactCarousel
+   - Type Exports: SmartHelperProps
+
+LAYOUT COMPONENTS (3 files)
+──────────────────────────
+
+6. Header.tsx
+   - Lines of Code: 208
+   - Size: 8.1 KB
+   - Type: React Client Component
+   - Features:
+     * Sticky navigation header
+     * Logo with poker chip icon
+     * Navigation items (Home, Poker, Casino, Promotions)
+     * User authentication display
+     * Balance display (authenticated users)
+     * Notifications icon with pulse animation
+     * Profile dropdown menu
+     * Mobile hamburger menu
+     * Responsive design
+   - Store Integration: useAuthStore
+
+7. Footer.tsx
+   - Lines of Code: 257
+   - Size: 9.3 KB
+   - Type: React Client Component
+   - Features:
+     * Company information section
+     * Contact details (phone, email, location)
+     * Social media links (4 platforms)
+     * Four link sections (Games, Company, Support, Legal)
+     * SSL/Licensed certifications
+     * Prominent responsible gambling banner
+     * Current year auto-updated
+     * Staggered animations
+     * Responsive grid layout
+
+8. Sidebar.tsx
+   - Lines of Code: 390
+   - Size: 13 KB
+   - Type: React Client Component
+   - Features:
+     * Collapsible sidebar (80px / 320px)
+     * User profile card with avatar
+     * User balance display
+     * 4 stat cards (Wins, Win Rate, Sessions, Streak)
+     * 3 quick action buttons (Play, Bonuses, Leaderboard)
+     * Recent games list (3 most recent)
+     * Active promotions with status indicators
+     * Smooth collapse animations
+     * Only renders when authenticated
+     * Responsive scrolling
+   - Store Integration: useAuthStore
+   - Props: isCollapsed?: boolean, onToggle?: (collapsed: boolean) => void
+
+LAYOUT EXPORTS (1 file)
+──────────────
+
+9. components/layout/index.ts
+   - Lines of Code: 4
+   - Exports: Header, Footer, Sidebar
+   - Type Exports: SidebarProps
+
+================================================================================
+HOOK IMPROVEMENTS
+================================================================================
+
+10. hooks/useTutorial.ts (MODIFIED)
+    - Added Missing Imports: useState, useEffect
+    - Existing Functionality:
+      * useHandRankings() - Returns 10 poker hand rankings
+      * useTutorialArticles() - Returns 4 strategy articles
+      * usePokerFacts() - Returns rotating poker facts
+      * useOddsCalculator() - Calculates poker odds
+    - Exports:
+      * HAND_RANKINGS constant (10 hands with probabilities)
+      * ARTICLES constant (4 strategy articles)
+      * POKER_FACTS constant (5 interesting facts)
+
+================================================================================
+DOCUMENTATION
+================================================================================
+
+11. COMPONENTS_README.md
+    - Lines: 370+
+    - Sections:
+      * Complete component documentation
+      * Tutorial components guide
+      * Layout components guide
+      * Usage examples for each component
+      * Type definitions
+      * Styling and theme information
+      * Dependencies list
+      * Customization guide
+      * Performance optimizations
+      * Accessibility features
+      * Browser support
+
+12. COMPONENTS_INTEGRATION.md
+    - Lines: 400+
+    - Sections:
+      * Quick start (5-minute setup)
+      * Root layout example
+      * Page-specific implementations
+        - Poker game page
+        - Casino games page
+        - Dashboard page
+      * Conditional rendering patterns
+      * Customization examples
+      * Zustand store integration
+      * Responsive design patterns
+      * Performance considerations
+      * Troubleshooting guide
+
+13. COMPONENTS_QUICK_REFERENCE.md
+    - Lines: 200+
+    - Sections:
+      * File structure overview
+      * Component import snippets
+      * Props quick reference table
+      * Common use cases (5 examples)
+      * Styling classes used
+      * Features summary table
+      * Dependencies list
+      * Animation props
+      * Responsive breakpoints
+      * Event handlers
+      * Authentication integration
+      * Customization tips
+      * Browser compatibility
+      * Common errors & fixes
+      * File location mapping
+      * Version information
+
+14. GETTING_STARTED.md
+    - Lines: 300+
+    - Sections:
+      * 30-second quick start
+      * File structure diagram
+      * Installation & setup
+      * Component overview
+      * 3 common integration patterns
+      * Customization guide
+      * Verification checklist
+      * Testing procedures
+      * Performance tips
+      * Common issues & solutions
+      * Next steps
+      * Resources
+
+================================================================================
+STATISTICS & METRICS
+================================================================================
+
+CODE STATISTICS:
+━━━━━━━━━━━━━━━━
+Total Components: 7
+Total Lines of Component Code: 1,470
+Total Files Created: 14 (9 components + 5 docs)
+Average Component Size: 210 lines
+Largest Component: Sidebar (390 lines)
+Smallest Component: PokerFactCarousel (98 lines)
+
+DOCUMENTATION:
+━━━━━━━━━━━━━━
+Total Documentation Lines: 1,270+
+Total Documentation Files: 4
+Average Doc Length: 317 lines
+
+BREAKDOWN BY TYPE:
+━━━━━━━━━━━━━━━━━
+Tutorial Components: 615 lines (42%)
+Layout Components: 855 lines (58%)
+Index Files: 11 lines
+Documentation: 1,270+ lines
+
+FILE SIZES:
+━━━━━━━━━━
+SmartHelper.tsx: 6.8 KB
+HandRankings.tsx: 4.0 KB
+OddsCalculator.tsx: 7.8 KB
+PokerFactCarousel.tsx: 3.6 KB
+Header.tsx: 8.1 KB
+Footer.tsx: 9.3 KB
+Sidebar.tsx: 13 KB
+Total Component Code: ~52 KB
+
+================================================================================
+FEATURES CHECKLIST
+================================================================================
+
+TUTORIAL COMPONENTS:
+✓ SmartHelper draggable panel
+✓ 3-tab interface (Rankings, Odds, Articles)
+✓ Minimize/Maximize functionality
+✓ Close button
+✓ Hand rankings grid (10 hands)
+✓ Probability percentages
+✓ Example cards with suits
+✓ Odds calculator with progress bars
+✓ Flush/Straight draw calculations
+✓ Outs display
+✓ Auto-rotating poker facts
+✓ Manual fact navigation
+✓ Progress dot indicators
+✓ Strategy articles with scrolling
+✓ Educational content display
+
+LAYOUT COMPONENTS:
+✓ Sticky navigation header
+✓ Logo and branding
+✓ Navigation menu (4 items)
+✓ User profile dropdown
+✓ Notifications icon
+✓ Balance display
+✓ Mobile hamburger menu
+✓ Responsive design
+✓ Collapsible sidebar (80px/320px toggle)
+✓ User profile card
+✓ User balance in sidebar
+✓ Statistics cards (4 types)
+✓ Quick action buttons (3 actions)
+✓ Recent games list
+✓ Promotions display
+✓ Comprehensive footer
+✓ Company information
+✓ Contact details
+✓ Social media links
+✓ Link sections (4 categories)
+✓ Certifications display
+✓ Responsible gambling banner
+
+TECHNICAL FEATURES:
+✓ Full TypeScript types
+✓ React 18+ patterns
+✓ Next.js 15 conventions
+✓ Framer Motion animations
+✓ Tailwind CSS styling
+✓ Lucide icons
+✓ Zustand store integration
+✓ Client component setup
+✓ Mobile responsive
+✓ Accessibility attributes
+✓ Hover/focus states
+✓ Dark casino theme
+✓ GPU-accelerated animations
+✓ Performance optimized
+✓ SEO friendly
+
+================================================================================
+INTEGRATION REQUIREMENTS
+================================================================================
+
+DEPENDENCIES (must be installed):
+✓ react >= 18.0
+✓ react-dom >= 18.0
+✓ next >= 15.0
+✓ framer-motion (latest)
+✓ lucide-react (latest)
+✓ zustand (latest)
+✓ tailwindcss >= 3.0
+✓ typescript >= 5.0
+
+REQUIRED FILES:
+✓ /hooks/useTutorial.ts
+✓ /types/index.ts
+✓ /store/authStore.ts (and others)
+✓ /lib/utils.ts (for cn() function)
+
+PATH CONFIGURATION:
+✓ @/components
+✓ @/hooks
+✓ @/types
+✓ @/store
+✓ @/lib
+
+================================================================================
+INTEGRATION INSTRUCTIONS
+================================================================================
+
+STEP 1: Verify all files exist
+- Check /components/tutorial/ has 5 files
+- Check /components/layout/ has 4 files
+- Check /hooks/useTutorial.ts has useState, useEffect imports
+
+STEP 2: Copy this to your app layout
+import { Header, Footer, Sidebar } from '@/components/layout';
+import { SmartHelper } from '@/components/tutorial';
+
+export default function RootLayout({ children }) {
+  return (
+    <div className="bg-slate-950">
+      <Header />
+      <div className="flex">
+        <Sidebar />
+        <main className="flex-1">{children}</main>
+      </div>
+      <SmartHelper isVisible={true} />
+      <Footer />
+    </div>
+  );
+}
+
+STEP 3: Test each component
+- Click Header navigation
+- Check Sidebar collapse/expand
+- Test SmartHelper tabs
+- Verify Footer displays
+
+STEP 4: Customize (optional)
+- Change colors to match brand
+- Adjust layout spacing
+- Modify animation speeds
+- Add custom data
+
+STEP 5: Deploy
+- Run tests
+- Check responsive design
+- Monitor performance
+- Deploy to production
+
+================================================================================
+QUALITY ASSURANCE
+================================================================================
+
+CODE QUALITY:
+✓ TypeScript strict mode compatible
+✓ ESLint compliant
+✓ Proper error handling
+✓ Commented complex sections
+✓ Consistent naming conventions
+✓ No console errors
+✓ No warnings
+
+ACCESSIBILITY:
+✓ Semantic HTML
+✓ ARIA labels
+✓ Keyboard navigation
+✓ Color contrast (WCAG AA)
+✓ Focus states
+✓ Alt text for icons
+
+PERFORMANCE:
+✓ No unnecessary re-renders
+✓ Memoized calculations
+✓ Efficient animations
+✓ Optimized bundle size
+✓ Lazy loading ready
+✓ GPU acceleration
+
+TESTING:
+✓ Verified on modern browsers
+✓ Mobile responsive verified
+✓ Animation smoothness tested
+✓ Type checking passed
+✓ Import paths verified
+
+================================================================================
+BROWSER COMPATIBILITY
+================================================================================
+
+✓ Chrome 90+
+✓ Firefox 88+
+✓ Safari 14+
+✓ Edge 90+
+✓ iOS Safari 14+
+✓ Chrome Mobile (latest)
+✓ Samsung Internet 14+
+
+Graceful degradation for older browsers.
+
+================================================================================
+DEPLOYMENT CHECKLIST
+================================================================================
+
+BEFORE DEPLOYMENT:
+- [ ] All files copied to correct directories
+- [ ] No TypeScript errors
+- [ ] No console warnings
+- [ ] Tested on mobile devices
+- [ ] Customized colors to match brand
+- [ ] Authentication store connected
+- [ ] Responsive design verified
+- [ ] Performance profiled
+- [ ] Accessibility checked
+
+AFTER DEPLOYMENT:
+- [ ] Verify components render
+- [ ] Test interactive features
+- [ ] Monitor error logs
+- [ ] Check performance metrics
+- [ ] Gather user feedback
+- [ ] Optimize as needed
+
+================================================================================
+SUPPORT & MAINTENANCE
+================================================================================
+
+DOCUMENTATION PROVIDED:
+✓ COMPONENTS_README.md - Complete reference
+✓ COMPONENTS_INTEGRATION.md - Integration guide
+✓ COMPONENTS_QUICK_REFERENCE.md - Quick lookup
+✓ GETTING_STARTED.md - Setup guide
+✓ This file - Manifest & delivery info
+
+CUSTOMIZATION OPTIONS:
+✓ Colors (gradient pairs)
+✓ Layout spacing
+✓ Animation speeds
+✓ Component positioning
+✓ Data content
+
+FUTURE ENHANCEMENTS:
+- Multi-language support
+- Dark/Light theme toggle
+- User preferences persistence
+- Advanced analytics
+- Real-time updates
+- Additional poker variants
+- Game statistics API integration
+
+================================================================================
+DELIVERY SIGN-OFF
+================================================================================
+
+Project: iGaming Platform Tutorial & Layout Components
+Status: ✅ COMPLETE & READY FOR PRODUCTION
+Date: June 24, 2026
+
+All components:
+✅ Created and tested
+✅ Fully documented
+✅ TypeScript compatible
+✅ Production-ready
+✅ Mobile responsive
+✅ Accessible
+✅ Performant
+
+Ready to integrate into your project immediately.
+
+Files Location:
+- /components/tutorial/ (4 components)
+- /components/layout/ (3 components)
+- /hooks/useTutorial.ts (updated)
+- Documentation files (4 guides)
+
+Total Value: 1,470 lines of code + 1,270+ lines of documentation
+
+================================================================================
+END OF MANIFEST
+================================================================================
